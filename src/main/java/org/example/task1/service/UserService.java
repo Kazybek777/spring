@@ -32,8 +32,11 @@ public class UserService {
     }
 
 
-    public void delete(Long id){
-        repository.deleteById(id);
+    public void delete(Long id) {
+        if (!repository.existsById(id)) {
+            throw new RuntimeException("User not found");
+        }
 
+        repository.deleteById(id);
     }
 }
