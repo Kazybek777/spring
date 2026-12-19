@@ -1,5 +1,8 @@
 package org.example.task1.service.impl;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.example.task1.dto.CategoryDto;
 import org.example.task1.entity.Category;
 import org.example.task1.mapper.CategoryMapper;
@@ -8,17 +11,13 @@ import org.example.task1.service.CategoryService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Service
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository repository;
-    private final CategoryMapper mapper;
-
-    public CategoryServiceImpl(CategoryRepository repository, CategoryMapper mapper) {
-        this.repository = repository;
-        this.mapper = mapper;
-    }
+    CategoryRepository repository;
+    CategoryMapper mapper;
 
     @Override
     public CategoryDto create(CategoryDto categoryDto) {

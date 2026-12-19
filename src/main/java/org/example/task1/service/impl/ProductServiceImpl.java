@@ -1,5 +1,8 @@
 package org.example.task1.service.impl;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.example.task1.dto.ProductDto;
 import org.example.task1.entity.Category;
 import org.example.task1.entity.Product;
@@ -10,21 +13,14 @@ import org.example.task1.service.ProductService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Service
 public class ProductServiceImpl implements ProductService {
 
-    private final ProductRepository productRepository;
-    private final CategoryRepository categoryRepository;
-    private final ProductMapper productMapper;
-
-    public ProductServiceImpl(ProductRepository productRepository,
-                              CategoryRepository categoryRepository,
-                              ProductMapper productMapper) {
-        this.productRepository = productRepository;
-        this.categoryRepository = categoryRepository;
-        this.productMapper = productMapper;
-    }
+    ProductRepository productRepository;
+    CategoryRepository categoryRepository;
+    ProductMapper productMapper;
 
     @Override
     public ProductDto create(ProductDto productDto) {
