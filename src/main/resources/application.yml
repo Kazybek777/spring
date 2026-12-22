@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: task1
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/main_test
+    username: postgres
+    password: 155112
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
